@@ -1,0 +1,600 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f7f7;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --line: rgba(10, 10, 10, 0.08);
+  --text: #0a0a0a;
+  --muted: #686869;
+  --soft: #c9c9ca;
+  --sun: #db3834;
+  --sat: #3e57d1;
+  --shadow: 0 18px 44px rgba(10, 10, 10, 0.08);
+  --radius-xl: 30px;
+  --radius-lg: 20px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(201, 201, 202, 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgba(62, 87, 209, 0.08), transparent 26%),
+    linear-gradient(180deg, #fcfcfc 0%, var(--bg) 40%, #f3f3f3 100%);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  touch-action: manipulation;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.app-shell {
+  width: min(100%, 430px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    calc(16px + env(safe-area-inset-top))
+    16px
+    calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: clip;
+}
+
+.calendar-card {
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  margin-top: 10px;
+  font-size: clamp(1.7rem, 6vw, 2.25rem);
+  line-height: 1.07;
+  letter-spacing: -0.06em;
+}
+
+.calendar-card {
+  border-radius: 30px;
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 39dvh;
+  max-height: 43dvh;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 2px;
+}
+
+.calendar-head h2 {
+  font-size: 1.15rem;
+  letter-spacing: -0.04em;
+}
+
+.weekday-row,
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.weekday-row {
+  padding-bottom: 2px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--soft);
+  letter-spacing: 0.12em;
+}
+
+.weekday.sunday {
+  color: var(--sun);
+}
+
+.weekday.saturday {
+  color: var(--sat);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+}
+
+.week-row {
+  min-height: 0;
+}
+
+.day-cell {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  background: var(--surface-strong);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.day-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.day-cell.other-month {
+  opacity: 0.34;
+  background: rgba(255, 255, 255, 0.64);
+}
+
+.day-cell.today {
+  border-color: rgba(10, 10, 10, 0.18);
+  box-shadow: 0 10px 24px rgba(10, 10, 10, 0.08);
+}
+
+.day-cell.selected {
+  border-color: rgba(10, 10, 10, 0.26);
+  box-shadow: 0 12px 26px rgba(10, 10, 10, 0.10);
+}
+
+.day-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.day-number {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.day-cell.sunday .day-number {
+  color: var(--sun);
+}
+
+.day-cell.saturday .day-number {
+  color: var(--sat);
+}
+
+.items-card {
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: 30px;
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.items-head h2 {
+  font-size: 1rem;
+  letter-spacing: -0.04em;
+}
+
+.items-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+}
+
+.items-list-panel {
+  border-radius: 24px;
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+}
+
+.items-list-head {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.list-col-no {
+  text-align: center;
+}
+
+.list-col-name {
+  text-align: left;
+}
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.items-list::-webkit-scrollbar {
+  display: none;
+}
+
+.items-empty {
+  padding: 12px 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.item-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 4px;
+  border-radius: 14px;
+  width: 100%;
+  text-align: left;
+}
+
+.item-row.selected {
+  background: rgba(10, 10, 10, 0.04);
+}
+
+.item-row.delete-selected {
+  background: rgba(219, 56, 52, 0.08);
+}
+
+.item-no {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.item-name {
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.items-actions-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 0;
+  align-content: start;
+}
+
+.action-btn {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--text);
+  box-shadow: 0 10px 22px rgba(10, 10, 10, 0.06);
+  overflow: hidden;
+  padding: 0;
+}
+
+.action-add {
+  background: rgba(10, 10, 10, 0.95);
+  color: #fff;
+}
+
+.action-edit {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.action-delete {
+  background: rgba(219, 56, 52, 0.12);
+  color: var(--sun);
+}
+
+.action-delete.active {
+  background: rgba(219, 56, 52, 0.92);
+  color: #fff;
+}
+
+.action-image {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.action-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.36);
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+}
+
+.sheet-backdrop.hidden {
+  display: none;
+}
+
+.sheet {
+  width: min(100%, 430px);
+  max-height: 88vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 30px 30px 18px 18px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.06);
+  border: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  min-height: 0;
+}
+
+.sheet-view {
+  min-height: 0;
+}
+
+.sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 54vh;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.sheet-list::-webkit-scrollbar {
+  display: none;
+}
+
+.sheet-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 14px;
+  border-radius: 18px;
+  background: rgba(10, 10, 10, 0.04);
+  border: 1px solid rgba(10, 10, 10, 0.06);
+  text-align: left;
+}
+
+.sheet-item strong {
+  display: block;
+  font-size: 0.92rem;
+  letter-spacing: -0.03em;
+}
+
+.sheet-item span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.sheet-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.primary-btn,
+.ghost-btn {
+  padding: 13px 14px;
+  border-radius: 16px;
+  font-weight: 800;
+}
+
+.primary-btn {
+  background: var(--text);
+  color: white;
+}
+
+.ghost-btn {
+  background: rgba(10, 10, 10, 0.06);
+  color: var(--text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+.weekday-bar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.weekday-toggle {
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 10, 10, 0.08);
+  background: rgba(10, 10, 10, 0.04);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.weekday-toggle.selected {
+  background: var(--text);
+  color: white;
+}
+
+@media (max-width: 390px) {
+  .app-shell {
+    padding-inline: 12px;
+  }
+
+  .calendar-card {
+    border-radius: 24px;
+  }
+
+  .calendar-card {
+    min-height: 36dvh;
+    max-height: 40dvh;
+  }
+
+  .day-cell {
+    min-height: 62px;
+    padding: 7px;
+  }
+
+  .day-number {
+    font-size: 0.9rem;
+  }
+
+  .items-layout {
+    gap: 9px;
+  }
+
+  .items-list-panel {
+    padding: 9px;
+  }
+
+  .items-list-head,
+  .item-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .sheet {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .items-layout {
+    grid-template-columns: 1.65fr 1fr;
+  }
+
+  .action-btn {
+    border-radius: 999px;
+    font-size: 1.3rem;
+  }
+}

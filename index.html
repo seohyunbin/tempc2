@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="관리캘린더" />
+  <meta name="theme-color" content="#f7f7f7" />
+  <title>관리캘린더</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-original.jpg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calendar-card" aria-label="4주 캘린더">
+      <div class="calendar-head">
+        <h2 id="monthLabel"></h2>
+      </div>
+
+      <div class="weekday-row" aria-hidden="true">
+        <div class="weekday sunday">S</div>
+        <div class="weekday">M</div>
+        <div class="weekday">T</div>
+        <div class="weekday">W</div>
+        <div class="weekday">T</div>
+        <div class="weekday">F</div>
+        <div class="weekday saturday">S</div>
+      </div>
+
+      <div id="calendarGrid" class="calendar-grid"></div>
+    </section>
+
+    <section class="items-card" aria-label="쓸템 영역">
+      <div class="items-head">
+        <h2 id="itemsDateLabel"></h2>
+      </div>
+
+      <div class="items-layout">
+        <div class="items-list-panel">
+          <div class="items-list-head">
+            <span class="list-col-no">Num</span>
+            <span class="list-col-name">Item</span>
+          </div>
+          <div id="itemsList" class="items-list"></div>
+        </div>
+
+        <div class="items-actions-panel" aria-label="쓸템 버튼">
+          <button class="action-btn action-add" id="addItemBtn" type="button" aria-label="쓸템 추가">+</button>
+          <button class="action-btn action-edit" id="editItemBtn" type="button" aria-label="쓸템 수정">E</button>
+          <button class="action-btn action-delete" id="deleteItemBtn" type="button" aria-label="쓸템 삭제">D</button>
+          <button class="action-btn action-image" id="imageItemBtn" type="button" aria-label="이미지 넣기">
+            <img id="imageItemPreview" alt="" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet-backdrop hidden" id="itemSheetBackdrop" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-header">
+          <h3 id="sheetTitle">리스트</h3>
+          <button class="icon-btn" id="closeSheetBtn" type="button" aria-label="닫기">×</button>
+        </div>
+
+        <div class="sheet-body">
+          <div id="sheetListView" class="sheet-view">
+            <div class="sheet-list" id="sheetList"></div>
+          </div>
+
+          <form id="itemForm" class="sheet-view hidden">
+            <input type="hidden" id="itemId" />
+
+            <label class="field">
+              <span>Brand</span>
+              <input id="brandInput" type="text" placeholder="브랜드 이름" required />
+            </label>
+
+            <label class="field">
+              <span>Item</span>
+              <input id="nameInput" type="text" placeholder="아이템 이름" required />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Start</span>
+                <input id="startInput" type="date" required />
+              </label>
+
+              <label class="field">
+                <span>End</span>
+                <input id="endInput" type="date" required />
+              </label>
+            </div>
+
+            <div class="field">
+              <span>Weekdays</span>
+              <div class="weekday-bar" id="weekdayBar" aria-label="요일 선택"></div>
+            </div>
+
+            <div class="sheet-actions">
+              <button type="button" class="ghost-btn" id="cancelSheetBtn">취소</button>
+              <button type="submit" class="primary-btn">저장</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
